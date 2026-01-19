@@ -1,0 +1,60 @@
+    public static void main(String[] args) throws IOException
+    {
+        //main method opens the file, and calls the conversion method
+        //for each password in the data file.
+        Scanner sc = new Scanner(System.in);
+        
+        
+        System.out.println("Please enter the name of the data file to use: ");
+        String name = sc.nextLine();
+        File data = new File(name);
+        
+        Scanner use = new Scanner(data);
+        while(use.hasNext())
+        {
+            String old = use.nextLine();
+            System.out.println("Original password: " + old);
+            String newPass = enhancePassword(old);
+            System.out.println("Your new password is: " + newPass + "\n");
+        }
+        
+        use.close();
+        
+        System.out.println("Thank you for securing your devices");
+        
+    }
+    
+    //method to convert a password goes here
+    
+    public static String enhancePassword(String old)
+    {
+        String newPass = "";
+        for(int i = 0; i < old.length(); i++)
+        {
+            if(old.substring(i, i+1).equals("a"))
+            {
+                newPass += "@";
+            }
+            else if(old.substring(i, i+1).equals("e"))
+            {
+                newPass += "3";
+            }
+            else if(old.substring(i, i+1).equals("i"))
+            {
+                newPass += "!";
+            }
+            else if(old.substring(i, i+1).equals("o"))
+            {
+                newPass += "0";
+            }
+            else if(old.substring(i, i+1).equals("u"))
+            {
+                newPass += "^";
+            }
+            else
+            {
+                newPass += old.substring(i, i+1);
+            }
+        }
+        return newPass;
+    }
